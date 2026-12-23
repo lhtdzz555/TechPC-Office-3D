@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechPC Office 3D Premium v4.1 — Slide Thuyết Trình</title>
+  <style>
+    :root {
+      --bg-deep: #071120;
+      --bg-card: rgba(15, 30, 54, 0.88);
+      --border: rgba(56, 189, 248, 0.25);
+      --primary: #2563eb;
+      --cyan: #06b6d4;
+      --sky: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --violet: #8b5cf6;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 18% 12%, #132a4e 0%, #071120 55%, #040912 100%);
+      color: var(--text);
+    }
+
+    /* Subtle grid backdrop */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .deck {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 36px 76px;
+    }
+
+    .slide {
+      display: none;
+      width: min(1180px, 100%);
+      height: min(680px, 100%);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 44px 52px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(18px);
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeIn 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--cyan), var(--emerald));
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sky);
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    h1 {
+      font-size: clamp(32px, 4.2vw, 52px);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 16px;
+      background: linear-gradient(120deg, #ffffff 30%, #7dd3fc 75%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: clamp(24px, 2.7vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin-top: 12px;
+      color: #ffffff;
+    }
+
+    .lead {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      max-width: 820px;
+      margin-top: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: rgba(9, 20, 38, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card.highlight {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.18), rgba(6, 182, 212, 0.08));
+    }
+
+    .card.emerald {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.05));
+    }
+
+    .card.violet {
+      border-color: rgba(139, 92, 246, 0.4);
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.14), rgba(37, 99, 235, 0.06));
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .card p, .card li {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    .stat {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--sky);
+      line-height: 1.1;
+    }
+
+    .stat.emerald { color: #34d399; }
+    .stat.amber { color: #fbbf24; }
+    .stat.violet { color: #a78bfa; }
+
+    .list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .flow-step {
+      background: rgba(15, 30, 54, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .flow-step span {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--sky);
+      background: rgba(6, 182, 212, 0.16);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .flow-step p {
+      font-size: 12px;
+      line-height: 1.35;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      padding-top: 14px;
+      margin-top: auto;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+    }
+
+    /* Controls bar */
+    .controls {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(8, 18, 34, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      padding: 8px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      z-index: 50;
+    }
+
+    .controls button {
+      background: rgba(37, 99, 235, 0.25);
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .controls button:hover:not(:disabled) {
+      background: rgba(37, 99, 235, 0.65);
+    }
+
+    .controls button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .counter {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sky);
+      min-width: 68px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--cyan), var(--emerald));
+      transition: width 0.3s ease;
+      z-index: 60;
+    }
+
+    /* Print to PDF support */
+    @media print {
+      body { overflow: visible; background: #071120; }
+      .deck { display: block; padding: 0; height: auto; }
+      .controls, .progress { display: none !important; }
+      .slide {
+        display: flex !important;
+        width: 100%;
+        height: 100vh;
+        page-break-after: always;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .slide { padding: 26px 24px; height: auto; max-height: 100%; overflow-y: auto; }
+      .grid-2, .grid-3, .grid-4, .flow { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progressBar"></div>
+
+  <main class="deck">
+    <!-- Slide 1: Cover -->
+    <section class="slide active">
+      <div>
+        <span class="eyebrow">🚀 Báo cáo đồ án &amp; Demo hệ thống • v4.1.0</span>
+        <h1>TECHPC OFFICE 3D<br />Enterprise Digital Twin &amp; Mini ERP</h1>
+        <p class="lead">
+          Hệ thống bản sao số văn phòng 3D kết hợp quản trị doanh nghiệp tự hành:
+          mô phỏng trực quan <strong>30 nhân sự • 16 khu vực • Smart City</strong>, đồng bộ thời gian thực với
+          quy trình bán PC <strong>14 bước</strong>, chấm công – bảng lương Excel, trợ lý giọng nói &amp; Zalo Bot.
+        </p>
+        <div class="badge-row">
+          <span class="badge">React 18 + Three.js / R3F</span>
+          <span class="badge">Node.js + Express + SSE</span>
+          <span class="badge">SQLite (Simulation &amp; Live tách biệt)</span>
+          <span class="badge">TypeScript Strict + 374 Unit/Integration Tests</span>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="card highlight">
+          <div class="stat">30</div>
+          <p>Nhân sự có vị trí ghế, vai trò, chấm công &amp; giọng họp riêng</p>
+        </div>
+        <div class="card highlight">
+          <div class="stat emerald">16</div>
+          <p>Phòng ban &amp; khu vực chức năng, kèm Showroom PC 8 khu</p>
+        </div>
+        <div class="card highlight">
+          <div class="stat amber">14</div>
+          <p>Bước quy trình từ khách lái ô tô đến bàn giao &amp; bảo hành</p>
+        </div>
+        <div class="card highlight">
+          <div class="stat violet">374/374</div>
+          <p>Bài kiểm thử tự động Vitest vượt qua 100%</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TechPC Autonomous Enterprise</span>
+        <span>Dùng phím ← / → hoặc nút bên dưới để chuyển slide</span>
+      </div>
+    </section>
+
+    <!-- Slide 2: Problem & Vision -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">01 • Bối cảnh &amp; Mục tiêu</span>
+        <h2>Giải quyết bài toán vận hành rời rạc trong bán lẻ PC</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>❌ Hạn chế của cách quản lý truyền thống</h3>
+            <ul class="list">
+              <li>Hồ sơ tư vấn, kỹ thuật, kho và kế toán nằm rời rạc, khó theo dõi điểm nghẽn theo thời gian thực.</li>
+              <li>Thiếu kiểm tra tự động tương thích phần cứng (CPU/Main/RAM/PSU/Case) gây sai sót khi lắp ráp.</li>
+              <li>Bảng lương xuất file CSV thô bị dồn cột, khó đối soát và không có tổng hợp theo phòng ban.</li>
+              <li>Khó trực quan hóa năng suất, lịch họp và luồng khách hàng cho Ban Giám đốc.</li>
+            </ul>
+          </div>
+          <div class="card highlight">
+            <h3>✅ Giải pháp TechPC Digital Twin 3D</h3>
+            <ul class="list">
+              <li><strong>Một nguồn dữ liệu duy nhất:</strong> mọi thao tác trên ERP phản chiếu ngay lên văn phòng 3D qua SSE.</li>
+              <li><strong>Tách biệt tuyệt đối 2 CSDL:</strong> <code>techpc_sim.db</code> (mô phỏng/demo) và <code>techpc_live.db</code> (vận hành thật).</li>
+              <li><strong>Tự động hóa khép kín:</strong> kiểm tra 13 tiêu chí tương thích, giữ kho, báo giá VAT 8%, QA, thu tiền, bàn giao &amp; RMA.</li>
+              <li><strong>Trợ lý đa kênh:</strong> Voice Assistant 2.0 tiếng Việt, Zalo Bot Manager &amp; báo cáo tự động.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TechPC Office 3D v4.1</span>
+        <span>02 / 09</span>
+      </div>
+    </section>
+
+    <!-- Slide 3: System Architecture -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">02 • Kiến trúc hệ thống</span>
+        <h2>Kiến trúc Full-Stack đồng bộ thời gian thực</h2>
+        <div class="grid-3">
+          <div class="card highlight">
+            <h3>🖥️ Frontend &amp; 3D Engine</h3>
+            <ul class="list">
+              <li>React 18 + Vite + Tailwind CSS + Zustand</li>
+              <li>React Three Fiber + Three.js (Smart City, xe cộ, barrier, cửa kính trượt, Showroom 360°)</li>
+              <li>Hệ thống camera 18 góc nhìn + Cinematic Tour 17 cảnh</li>
+              <li>Thanh điều khiển 2 tầng chuyên nghiệp, không chồng lấn</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <h3>⚙️ Backend API &amp; Nghiệp vụ</h3>
+            <ul class="list">
+              <li>Node.js + Express + TypeScript</li>
+              <li>JWT Auth + Phân quyền RBAC chặt chẽ (9 vai trò)</li>
+              <li>SSE Hub (<code>/api/events</code>) đẩy cập nhật tách theo Simulation/Live</li>
+              <li>Engine kiểm tra 13 quy tắc tương thích phần cứng</li>
+            </ul>
+          </div>
+          <div class="card violet">
+            <h3>🗄️ Lưu trữ &amp; Tích hợp</h3>
+            <ul class="list">
+              <li>SQLite (<code>node:sqlite</code>) chạy giao dịch Transaction an toàn</li>
+              <li>Sao lưu nóng bằng <code>VACUUM INTO</code></li>
+              <li>Web Speech API (Voice Assistant + Giọng nói họp)</li>
+              <li>Zalo Bot Manager &amp; Webhook xác thực chữ ký SHA-256</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 18px;">
+        <h3>🔄 Luồng dữ liệu hai chiều</h3>
+        <p>
+          <strong>ERP / Dashboard</strong> ⇄ <strong>REST API + RBAC + Transaction</strong> ⇄ <strong>SQLite (Sim / Live)</strong>
+          → <strong>SSE Realtime</strong> → <strong>Văn phòng 3D (30 NV, Khách ô tô, Phòng họp, Showroom)</strong>
+        </p>
+      </div>
+      <div class="slide-footer">
+        <span>TechPC Office 3D v4.1</span>
+        <span>03 / 09</span>
+      </div>
+    </section>
+
+    <!-- Slide 4: 3D Smart City & Showroom -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">03 • Không gian 3D &amp; Smart City</span>
+        <h2>Mô hình trụ sở TechPC giữa trung tâm đô thị sống động</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>🌆 Smart City &amp; Bãi đỗ thông minh</h3>
+            <ul class="list">
+              <li>Đại lộ 4 làn, đèn giao thông 4 pha, người đi bộ qua vạch kẻ và thời tiết/ánh sáng 7 thời điểm.</li>
+              <li>Bãi đỗ xe ô tô/xe máy/EV phân khu rõ ràng, barrier tự động mở theo cảm biến gần.</li>
+              <li>Khóa ánh sáng thủ công (<code>lightingLockedToClock</code>) không bị đồng hồ ghi đè khi thuyết trình.</li>
+              <li>Cửa kính trượt tự động kèm chuông đón khách âm thanh không gian.</li>
+            </ul>
+          </div>
+          <div class="card highlight">
+            <h3>🖥️ Văn phòng 16 khu &amp; Showroom PC 8 khu</h3>
+            <ul class="list">
+              <li>16 khu vực chuẩn tọa độ: Ban Giám đốc, Lễ tân, Showroom, Kinh doanh, Kỹ thuật, Kho, Báo giá, Kế toán, HR, Lắp ráp, Bảo hành, Phòng họp, Pantry &amp; Lounge.</li>
+              <li><strong>Showroom 8 khu tương tác 360°:</strong> Gaming, AI Flagship, Streamer, Mini ITX, Đồ họa 3D, Văn phòng, <em>Tủ linh kiện rời</em> và <em>Bàn trải nghiệm 4K</em>.</li>
+              <li>Đồng bộ tồn kho SKU trực tiếp từ SQLite ngay trong modal xem sản phẩm.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TechPC Office 3D v4.1</span>
+        <span>04 / 09</span>
+      </div>
+    </section>
+
+    <!-- Slide 5: 14-Step Workflow -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">04 • Quy trình nghiệp vụ cốt lõi</span>
+        <h2>Chu trình khép kín 14 bước — Tự động kiểm soát ràng buộc</h2>
+        <div class="flow">
+          <div class="flow-step"><span>01</span><p>Khách đến &amp; Đỗ xe</p></div>
+          <div class="flow-step"><span>02</span><p>Lễ tân Check-in</p></div>
+          <div class="flow-step"><span>03</span><p>Showroom 3D</p></div>
+          <div class="flow-step"><span>04</span><p>Kinh doanh tư vấn</p></div>
+          <div class="flow-step"><span>05</span><p>Kỹ thuật 13 tiêu chí</p></div>
+          <div class="flow-step"><span>06</span><p>Kho giữ linh kiện</p></div>
+          <div class="flow-step"><span>07</span><p>Lập báo giá VAT 8%</p></div>
+          <div class="flow-step"><span>08</span><p>Giám đốc duyệt</p></div>
+          <div class="flow-step"><span>09</span><p>Tạo &amp; xác nhận đơn</p></div>
+          <div class="flow-step"><span>10</span><p>Xuất kho &amp; vận chuyển</p></div>
+          <div class="flow-step"><span>11</span><p>Lắp ráp &amp; đi dây</p></div>
+          <div class="flow-step"><span>12</span><p>Stress Test / QA</p></div>
+          <div class="flow-step"><span>13</span><p>Kế toán thu 100%</p></div>
+          <div class="flow-step"><span>14</span><p>CSKH bàn giao &amp; RMA</p></div>
+        </div>
+        <div class="grid-3" style="margin-top: 22px;">
+          <div class="card emerald">
+            <h3>🔒 Chặn nhảy bước &amp; sai lệch</h3>
+            <p>Không thể chuyển đơn khi chưa duyệt báo giá; không thể thu tiền khi chưa đạt QA; chống xuất kho trùng chứng từ.</p>
+          </div>
+          <div class="card highlight">
+            <h3>🔁 Hoàn tất bảo hành RMA</h3>
+            <p>Hồ sơ <code>WARRANTY_RMA</code> đóng sạch về <code>HANDOVER_COMPLETED</code>, giải phóng việc nhân viên &amp; cập nhật trạng thái khách.</p>
+          </div>
+          <div class="card violet">
+            <h3>🔄 Đồng bộ nhân sự &amp; khách</h3>
+            <p>Đồng bộ giờ đi muộn/tăng ca (<code>todayAttendance</code>) từ Smart HR lên cảnh 3D và trạng thái khách hàng trên toàn hệ thống.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TechPC Office 3D v4.1</span>
+        <span>05 / 09</span>
+      </div>
+    </section>
+
+    <!-- Slide 6: Auto Car Demo & Meeting Voice -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">05 • Tính năng nổi bật</span>
+        <h2>Demo tự động 100% &amp; Giọng nói riêng khi họp</h2>
+        <div class="grid-2">
+          <div class="card emerald">
+            <h3>🚗 Demo tự động: Khách VIP ô tô mua PC</h3>
+            <ul class="list">
+              <li><strong>Tự khởi chạy ngay</strong> khi mở Văn phòng 3D (chế độ <code>SIMULATION</code>) — không cần thao tác tay.</li>
+              <li>Khách lái SUV trên đại lộ → mở barrier → đỗ ô <code>VIP-01</code> → vào Lễ tân → xem Showroom → Kinh doanh tư vấn.</li>
+              <li>Hệ thống tự duyệt 13 tiêu chí, giữ kho, lập báo giá, Giám đốc duyệt, xuất kho, lắp ráp, đạt QA, thu đủ 100%.</li>
+              <li>CSKH bàn giao: <strong>khách bê thùng PC + nhân viên hộ tống ra ô tô</strong> → mở barrier lối ra → lái xe rời đi.</li>
+            </ul>
+          </div>
+          <div class="card violet">
+            <h3>🎙️ Giọng nói riêng cho từng nhân viên khi họp</h3>
+            <ul class="list">
+              <li>Tự phân giọng theo <strong>giới tính, chức danh &amp; mã nhân viên</strong> (Ban Giám đốc: trầm ấm chỉ đạo; Nam: điềm đạm; Nữ: trong trẻo).</li>
+              <li>Tự đọc tự nhiên thuật ngữ tiếng Việt (<code>PSU</code> → nguồn máy tính, <code>GPU</code> → card đồ họa, <code>QA</code> → kiểm thử chất lượng…).</li>
+              <li>Chống đè tiếng khi chuyển lượt phát biểu giữa các thành viên.</li>
+              <li>Có thanh phụ đề động kèm sóng âm và nút <strong>Giọng họp: Bật / Tắt</strong> ngay trên toolbar.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TechPC Office 3D v4.1</span>
+        <span>06 / 09</span>
+      </div>
+    </section>
+
+    <!-- Slide 7: Smart HR & Excel Payroll -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">06 • Nhân sự &amp; Xuất báo cáo chuyên nghiệp</span>
+        <h2>Smart HR, Bảo mật lương RBAC &amp; Xuất Excel 2 Sheet</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>👥 Chấm công &amp; Tiền lương chặt chẽ</h3>
+            <ul class="list">
+              <li>Đồng bộ nhật ký vào/ra, đi muộn, về sớm, nghỉ phép, tăng ca (OT) theo giờ Việt Nam (ICT).</li>
+              <li>Quy trình lương chuẩn: Tổng hợp công → Tính lương → Giám đốc duyệt → Chi trả &amp; khóa kỳ chống chi trùng.</li>
+              <li>Bảo mật RBAC: nhân viên thường chỉ xem phiếu lương cá nhân, ẩn tổng quỹ lương trên Dashboard &amp; API.</li>
+            </ul>
+          </div>
+          <div class="card highlight">
+            <h3>📊 Nâng cấp Xuất Excel (.xls 2 Sheet)</h3>
+            <ul class="list">
+              <li><strong>Sheet 1 — Bảng lương chi tiết:</strong> 17 cột định dạng tiếng Việt chuẩn, sắp xếp theo thứ bậc phòng ban, zebra-stripe, cố định tiêu đề, AutoFilter &amp; vùng ký duyệt 3 cấp.</li>
+              <li><strong>Sheet 2 — Tổng hợp phòng ban:</strong> gom số nhân sự, lương cơ bản, phụ cấp/thưởng/OT, khấu trừ &amp; thực nhận.</li>
+              <li><strong>Công thức Excel động:</strong> tự tính <code>SUM</code> tổng thu nhập, thực nhận &amp; tổng cộng toàn công ty (thay thế hoàn toàn file CSV dồn cột cũ).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TechPC Office 3D v4.1</span>
+        <span>07 / 09</span>
+      </div>
+    </section>
+
+    <!-- Slide 8: Quality & Verification -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">07 • Chất lượng &amp; Kiểm thử tự động</span>
+        <h2>Đảm bảo độ tin cậy ở mức Production</h2>
+        <div class="grid-4">
+          <div class="card emerald">
+            <div class="stat emerald">0</div>
+            <h3>Lỗi TypeScript</h3>
+            <p><code>npm run typecheck</code> sạch cho cả Client và Server.</p>
+          </div>
+          <div class="card emerald">
+            <div class="stat emerald">0</div>
+            <h3>Lỗi ESLint</h3>
+            <p>Kiểm soát chuẩn mã nguồn trên <code>src/</code>, <code>server/</code>, <code>shared/</code>, <code>tests/</code>.</p>
+          </div>
+          <div class="card highlight">
+            <div class="stat">374/374</div>
+            <h3>Test Vitest Pass</h3>
+            <p>21 file kiểm thử: điều hướng 3D, commute, họp, API, RBAC, payday, Excel &amp; Demo ô tô.</p>
+          </div>
+          <div class="card violet">
+            <div class="stat violet">PASS</div>
+            <h3>Production Build</h3>
+            <p>Vite build + biên dịch server hoàn tất, chạy trực tiếp tại <code>localhost:3001</code>.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+          <h3>🧪 Các bài kiểm thử mới bổ sung (<code>tests/officeAudit42.test.ts</code>)</h3>
+          <p>
+            Xác minh đồng bộ <code>todayAttendance</code>, đóng sạch hồ sơ bảo hành <code>WARRANTY_RMA</code>,
+            tạo đủ báo giá/đơn hàng cho kịch bản mẫu, toàn trình 14 bước khách VIP lái ô tô nhận thùng PC rời đi,
+            hồ sơ giọng nói tiếng Việt khi họp và cấu trúc Excel 2 sheet có công thức.
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>TechPC Office 3D v4.1</span>
+        <span>08 / 09</span>
+      </div>
+    </section>
+
+    <!-- Slide 9: Conclusion & Demo -->
+    <section class="slide">
+      <div style="display: flex; flex-direction: column; justify-content: center; flex: 1; text-align: center; align-items: center;">
+        <span class="eyebrow">08 • Kết luận &amp; Trình diễn trực tiếp</span>
+        <h1>Sẵn sàng vận hành &amp; trải nghiệm trực quan</h1>
+        <p class="lead" style="max-width: 720px; text-align: center;">
+          Hệ thống kết nối liền mạch giữa <strong>Văn phòng 3D sống động</strong> và <strong>Mini ERP doanh nghiệp</strong> —
+          từ khách hàng lái ô tô đến mua máy, họp giao ban có giọng nói riêng, cho đến xuất bảng lương Excel 2 sheet chuyên nghiệp.
+        </p>
+        <div class="grid-3" style="width: 100%; max-width: 900px; text-align: left; margin-top: 28px;">
+          <div class="card highlight">
+            <h3>🌐 Văn phòng 3D</h3>
+            <p><code>http://localhost:3001/office-3d</code><br />Tự chạy Demo khách ô tô 14 bước</p>
+          </div>
+          <div class="card emerald">
+            <h3>📊 Dashboard ERP</h3>
+            <p><code>http://localhost:3001/dashboard</code><br />Hồ sơ, Kho, Chấm công &amp; Lương</p>
+          </div>
+          <div class="card violet">
+            <h3>🔐 Tài khoản Demo</h3>
+            <p>Admin: <code>admin / Admin@123</code><br />Giám đốc: <code>director / TechPC@123</code></p>
+          </div>
+        </div>
+        <p style="margin-top: 28px; font-size: 16px; color: #7dd3fc; font-weight: 700;">
+          Xin trân trọng cảm ơn đã lắng nghe!
+        </p>
+      </div>
+      <div class="slide-footer">
+        <span>TechPC Office 3D Premium v4.1.0</span>
+        <span>Nhấn Ctrl + P để xuất file PDF</span>
+      </div>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="Điều khiển slide">
+    <button id="prevBtn" type="button">← Trước</button>
+    <span class="counter" id="counter">1 / 9</span>
+    <button id="nextBtn" type="button">Tiếp →</button>
+    <button id="fsBtn" type="button" title="Toàn màn hình">⛶</button>
+    <button id="printBtn" type="button" title="In / Lưu PDF">PDF</button>
+  </nav>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const counter = document.getElementById('counter');
+    const progressBar = document.getElementById('progressBar');
+    const fsBtn = document.getElementById('fsBtn');
+    const printBtn = document.getElementById('printBtn');
+    let current = 0;
+
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+    }
+
+    function go(delta) {
+      const next = Math.max(0, Math.min(slides.length - 1, current + delta));
+      if (next !== current) {
+        current = next;
+        render();
+      }
+    }
+
+    prevBtn.addEventListener('click', () => go(-1));
+    nextBtn.addEventListener('click', () => go(1));
+    fsBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+    printBtn.addEventListener('click', () => window.print());
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        go(1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        go(-1);
+      } else if (e.key === 'Home') {
+        current = 0;
+        render();
+      } else if (e.key === 'End') {
+        current = slides.length - 1;
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

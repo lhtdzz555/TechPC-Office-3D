@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:08,000
+Chào mừng bạn đến với TechPC Office 3D phiên bản 4.1 — hệ thống bản sao số văn phòng kết hợp Mini ERP quản trị doanh nghiệp tự hành.
+
+2
+00:00:08,000 --> 00:00:18,000
+Tòa nhà trụ sở đặt giữa thành phố thông minh với đại lộ 4 làn, đèn tín hiệu 4 pha, bãi đỗ xe barrier cảm biến và cửa kính trượt tự động.
+
+3
+00:00:18,000 --> 00:00:28,000
+Bên trong là 16 khu vực chức năng và Showroom PC 8 khu xoay 360 độ. Bạn có thể xem tồn kho thật và bấm đặt mua ngay trên mô hình 3D.
+
+4
+00:00:28,000 --> 00:00:43,000
+Điểm nhấn là kịch bản tự động 100%: khách VIP lái ô tô vào bãi đỗ VIP-01, đi qua lễ tân, Showroom, kinh doanh, kỹ thuật, kho và được tự động duyệt trọn 14 bước.
+
+5
+00:00:43,000 --> 00:00:55,000
+Khi kế toán thu đủ 100 phần trăm, hệ thống phát chuông ting ting kèm biên lai nổi. Cuối cùng khách bê thùng PC cùng nhân viên CSKH hộ tống ra xe và lái ra về.
+
+6
+00:00:55,000 --> 00:01:06,000
+Trong phòng họp, mỗi nhân viên có một chất giọng tiếng Việt riêng biệt, tự đọc tự nhiên thuật ngữ kỹ thuật, kèm phụ đề sóng âm và hội thoại 2 chiều với khách hàng.
+
+7
+00:01:06,000 --> 00:01:17,000
+Hệ thống nhân sự và tiền lương được bảo mật phân quyền RBAC, hỗ trợ xuất file Excel 2 sheet chuẩn đẹp, có sẵn công thức tổng hợp và vùng ký duyệt 3 cấp.
+
+8
+00:01:17,000 --> 00:01:25,000
+Toàn bộ mã nguồn đạt 0 lỗi TypeScript, 0 lỗi ESLint và vượt qua 374 trên 374 bài kiểm thử tự động, sẵn sàng triển khai thực tế.
+
+9
+00:01:25,000 --> 00:01:33,000
+TechPC Office 3D — kết nối liền mạch giữa không gian 3D sống động và quản trị doanh nghiệp hiện đại. Cảm ơn bạn đã theo dõi!
